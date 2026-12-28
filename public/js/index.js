@@ -151,6 +151,8 @@ function bankMenu(user) {
             return;
         }else if (choice === "2") {
     withdraw(user);
+}else if (choice === "3") {
+    deposit(user);
 }
     }
 }
@@ -177,6 +179,24 @@ function withdraw(user) {
     alert(`Withdrawal successful! Your new balance is ${user.balance} DH.`);
 }
 
+// && Deposit
+
+
+function deposit(user) {
+
+    let amount = Number(prompt("Enter the amount you want to deposit:"));
+    if (isNaN(amount) || amount <= 0) {
+    alert("Please enter a valid amount!");
+    return;
+}
+if (amount > 1000) {
+    alert("The maximum deposit amount is 1000 DH!");
+    return;
+}
+user.balance = user.balance + amount;
+alert(`Deposit successful! Your new balance is ${user.balance} DH.`);
+
+}
 
 // && Start Program
 mainMenu();
