@@ -154,7 +154,7 @@ function signUp() {
         email,
         Number(age),
         password,
-        0
+        5000
     );
 
     users.push(newUser);
@@ -164,6 +164,7 @@ function signUp() {
     console.log(users);
 }
 
+// && menu
 
 function mainMenu() {
     let choice;
@@ -197,7 +198,7 @@ function mainMenu() {
     }
 }
 
-// Login
+// && Login
 function login() {
 
     let email = prompt("Enter your email:");
@@ -217,9 +218,29 @@ function login() {
     }
 
     alert(`Welcome back, ${user.name}!`);
+    bankMenu(user);
 }
 
+// && Bank Menu
+function bankMenu(user) {
+let choice;
+ while (true) {
+    choice = prompt(
+    "Welcome to Digital Bank!\n" +
+    "1. Logout\n" +
+    "2. Withdraw\n" +
+    "3. Deposit\n" +
+    "4. Loan\n" +
+    "5. Invest\n" +
+    "6. History"
+);
+  if (choice === "1") {
+    alert("You have logged out successfully!");
+    return;
+}
+  }
 
+}
 
 
 
