@@ -1,4 +1,3 @@
-
 class User {
     constructor(name, email, age, password, balance) {
         this.name = name;
@@ -11,160 +10,73 @@ class User {
 
 const users = [];
 
-
-//&& Sign Up 
 function signUp() {
+    let name = prompt("Enter your full name:");
 
-    let name;
-
-    while (true) {
-        name = prompt("Enter your full name:");
-
-        if (name === null) return;
-
-        if (name.trim() !== name) {
-            alert("Name cannot start or end with spaces");
-            continue;
-        }
-
-        if (!/^[a-zA-Z ]+$/.test(name)) {
-            alert("Name must contain only letters");
-            continue;
-        }
-
-        if (name.replaceAll(" ", "").length < 5) {
-            alert("Name must contain at least 5 characters");
-            continue;
-        }
-
-        if (!/^[A-Z][a-z]*(?: [A-Z][a-z]*)*$/.test(name)) {
-            alert("Each word must start with an uppercase letter and the rest lowercase");
-            continue;
-        }
-
-        break;
+    if (
+        !name ||
+        name.trim() !== name ||
+        name.length < 5 ||
+        !/^[A-Z][a-z]+( [A-Z][a-z]+)*$/.test(name)
+    ) {
+        alert("Invalid name!");
+        return;
     }
 
-    let email;
+    let email = prompt("Enter your email:");
 
-    while (true) {
-        email = prompt("Enter your email:");
-
-        if (email === null) return;
-
-        if (email.trim() !== email) {
-            alert("Email cannot start or end with spaces");
-            continue;
-        }
-
-        if (email !== email.toLowerCase()) {
-            alert("Email must be lowercase");
-            continue;
-        }
-
-        if (email.includes(" ")) {
-            alert("Email cannot contain spaces");
-            continue;
-        }
-
-        if (email.length < 10) {
-            alert("Email must contain at least 10 characters");
-            continue;
-        }
-
-        if (email.split("@").length !== 2) {
-            alert("Email must contain exactly one @");
-            continue;
-        }
-
-        if (users.find(user => user.email === email)) {
-            alert("This email is already registered");
-            continue;
-        }
-
-        break;
+    if (
+        !email ||
+        email.trim() !== email ||
+        email.length < 10 ||
+        email.includes(" ") ||
+        (email.match(/@/g) || []).length !== 1 ||
+        email !== email.toLowerCase() ||
+        users.some(user => user.email === email)
+    ) {
+        alert("Invalid or already used email!");
+        return;
     }
 
-    let age;
+    let age = prompt("Enter your age:");
 
-    while (true) {
-        age = prompt("Enter your age:");
-
-        if (age === null) return;
-
-        if (age === "") {
-            alert("Age is required");
-            continue;
-        }
-
-        if (!/^[0-9]+$/.test(age)) {
-            alert("Age must contain numbers only and no spaces");
-            continue;
-        }
-
-        if (age.length >= 3) {
-            alert("Age must contain less than 3 digits");
-            continue;
-        }
-
-        break;
+    if (
+        !age ||
+        age.trim() !== age ||
+        !/^\d+$/.test(age) ||
+        age.length >= 3
+    ) {
+        alert("Invalid age!");
+        return;
     }
 
-    let password;
+    let password = prompt("Enter your password:");
 
-    while (true) {
-        password = prompt("Enter your password:");
-
-        if (password === null) return;
-
-        if (password.includes(" ")) {
-            alert("Password cannot contain spaces");
-            continue;
-        }
-
-        if (password.length < 7) {
-            alert("Password must contain at least 7 characters");
-            continue;
-        }
-
-        if (!/[@#\-+*\/]/.test(password)) {
-            alert("Password must contain at least one special character");
-            continue;
-        }
-
-        break;
+    if (
+        !password ||
+        password.trim() !== password ||
+        password.includes(" ") ||
+        password.length < 7 ||
+        !/[@#\-+*/]/.test(password)
+    ) {
+        alert("Invalid password!");
+        return;
     }
 
-    let confirmPassword;
+    let confirmPassword = prompt("Confirm your password:");
 
-    while (true) {
-        confirmPassword = prompt("Confirm your password:");
-
-        if (confirmPassword === null) return;
-
-        if (password !== confirmPassword) {
-            alert("Passwords do not match");
-            continue;
-        }
-
-        break;
+    if (password !== confirmPassword) {
+        alert("Passwords do not match!");
+        return;
     }
-    const newUser = new User(
-        name,
-        email,
-        Number(age),
-        password,
-        5000
-    );
+
+    let newUser = new User(name, email, Number(age), password, 5000);
 
     users.push(newUser);
 
     alert("Account created successfully!");
-
-    console.log(users);
 }
 
-// && menu
 
 function mainMenu() {
     let choice;
@@ -198,9 +110,7 @@ function mainMenu() {
     }
 }
 
-// && Login
 function login() {
-
     let email = prompt("Enter your email:");
 
     let user = users.find(user => user.email === email);
@@ -218,29 +128,58 @@ function login() {
     }
 
     alert(`Welcome back, ${user.name}!`);
+
     bankMenu(user);
 }
 
-// && Bank Menu
 function bankMenu(user) {
-let choice;
- while (true) {
-    choice = prompt(
-    "Welcome to Digital Bank!\n" +
-    "1. Logout\n" +
-    "2. Withdraw\n" +
-    "3. Deposit\n" +
-    "4. Loan\n" +
-    "5. Invest\n" +
-    "6. History"
-);
-  if (choice === "1") {
-    alert("You have logged out successfully!");
-    return;
-}
-  }
+    let choice;
 
+    while (true) {
+        choice = prompt(
+            "Welcome to Digital Bank!\n" +
+            "1. Logout\n" +
+            "2. Withdraw\n" +
+            "3. Deposit\n" +
+            "4. Loan\n" +
+            "5. Invest\n" +
+            "6. History"
+        );
+
+        if (choice === null || choice === "1") {
+            alert("You have logged out successfully!");
+            return;
+        }else if (choice === "2") {
+    withdraw(user);
 }
+    }
+}
+
+mainMenu();
+
+// && Withdraw
+function withdraw(user) {
+
+    let amount = Number(prompt("Enter the amount you want to withdraw:"));
+
+    if (isNaN(amount) || amount <= 0) {
+        alert("Please enter a valid amount!");
+        return;
+    }
+
+    if (amount > user.balance) {
+        alert("Insufficient balance!");
+        return;
+    }
+
+    user.balance -= amount;
+
+    alert(`Withdrawal successful! Your new balance is ${user.balance} DH.`);
+}
+
+
+// && Start Program
+mainMenu();
 
 
 
