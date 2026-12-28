@@ -1,3 +1,4 @@
+
 class User {
     constructor(name, email, age, password, balance) {
         this.name = name;
@@ -10,6 +11,7 @@ class User {
 
 const users = [];
 
+// && Sign Up
 function signUp() {
     let name = prompt("Enter your full name:");
 
@@ -77,7 +79,7 @@ function signUp() {
     alert("Account created successfully!");
 }
 
-
+// && Main Menu
 function mainMenu() {
     let choice;
 
@@ -97,19 +99,17 @@ function mainMenu() {
 
         if (choice === "1") {
             signUp();
-        }
-        else if (choice === "2") {
+        } else if (choice === "2") {
             login();
-        }
-        else if (choice === "3") {
+        } else if (choice === "3") {
             alert("Change Password is coming soon!");
-        }
-        else {
+        } else {
             alert("Invalid choice! Please try again.");
         }
     }
 }
 
+// && Login
 function login() {
     let email = prompt("Enter your email:");
 
@@ -132,6 +132,7 @@ function login() {
     bankMenu(user);
 }
 
+// && Bank Menu
 function bankMenu(user) {
     let choice;
 
@@ -146,19 +147,21 @@ function bankMenu(user) {
             "6. History"
         );
 
-if (choice === null || choice === "1") {
-    alert("You have logged out successfully!");
-    return;
-} else if (choice === "2") {
-    withdraw(user);
-} else if (choice === "3") {
-    deposit(user);
-} else if (choice === "4") {
-    loan(user);
+        if (choice === null || choice === "1") {
+            alert("You have logged out successfully!");
+            return;
+        } else if (choice === "2") {
+            withdraw(user);
+        } else if (choice === "3") {
+            deposit(user);
+        } else if (choice === "4") {
+            loan(user);
+        }
+    }
 }
+
 // && Withdraw
 function withdraw(user) {
-
     let amount = Number(prompt("Enter the amount you want to withdraw:"));
 
     if (isNaN(amount) || amount <= 0) {
@@ -177,26 +180,25 @@ function withdraw(user) {
 }
 
 // && Deposit
-
-
 function deposit(user) {
-
     let amount = Number(prompt("Enter the amount you want to deposit:"));
-    if (isNaN(amount) || amount <= 0) {
-    alert("Please enter a valid amount!");
-    return;
-}
-if (amount > 1000) {
-    alert("The maximum deposit amount is 1000 DH!");
-    return;
-}
-user.balance = user.balance + amount;
-alert(`Deposit successful! Your new balance is ${user.balance} DH.`);
 
+    if (isNaN(amount) || amount <= 0) {
+        alert("Please enter a valid amount!");
+        return;
+    }
+
+    if (amount > 1000) {
+        alert("The maximum deposit amount is 1000 DH!");
+        return;
+    }
+
+    user.balance = user.balance + amount;
+
+    alert(`Deposit successful! Your new balance is ${user.balance} DH.`);
 }
 
 // && Loan
-
 function loan(user) {
     let amount = Number(prompt("Enter loan amount:"));
 
@@ -221,6 +223,7 @@ function loan(user) {
 
 // && Start Program
 mainMenu();
+
 
 
 
