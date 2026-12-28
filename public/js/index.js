@@ -146,19 +146,16 @@ function bankMenu(user) {
             "6. History"
         );
 
-        if (choice === null || choice === "1") {
-            alert("You have logged out successfully!");
-            return;
-        }else if (choice === "2") {
+if (choice === null || choice === "1") {
+    alert("You have logged out successfully!");
+    return;
+} else if (choice === "2") {
     withdraw(user);
-}else if (choice === "3") {
+} else if (choice === "3") {
     deposit(user);
+} else if (choice === "4") {
+    loan(user);
 }
-    }
-}
-
-mainMenu();
-
 // && Withdraw
 function withdraw(user) {
 
@@ -198,16 +195,34 @@ alert(`Deposit successful! Your new balance is ${user.balance} DH.`);
 
 }
 
+// && Loan
+
+function loan(user) {
+    let amount = Number(prompt("Enter loan amount:"));
+
+    if (isNaN(amount) || amount <= 0) {
+        alert("Please enter a valid amount!");
+        return;
+    }
+
+    let maxLoan = user.balance * 0.20;
+
+    if (amount > maxLoan) {
+        alert(`Maximum loan amount is ${maxLoan} DH.`);
+        return;
+    }
+
+    user.loan = amount;
+
+    user.balance += amount;
+
+    alert(`Loan approved! Your new balance is ${user.balance} DH.`);
+}
+
 // && Start Program
 mainMenu();
 
 
-
-
-
-
-
-mainMenu();
 
 
 
