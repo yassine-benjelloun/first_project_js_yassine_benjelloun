@@ -1,5 +1,4 @@
 
-
 class User {
     constructor(name, email, age, password, balance) {
         this.name = name;
@@ -7,8 +6,14 @@ class User {
         this.age = age;
         this.password = password;
         this.balance = balance;
+
         this.loan = 0;
         this.remainingLoan = 0;
+
+        this.investment = 0;
+        this.remainingInvestment = 0;
+
+        this.history = [];
     }
 }
 
@@ -21,7 +26,7 @@ function signUp() {
     if (
         !name ||
         name.trim() !== name ||
-        name.length < 5 ||
+        name.replaceAll(" ", "").length < 5 ||
         !/^[A-Z][a-z]+( [A-Z][a-z]+)*$/.test(name)
     ) {
         alert("Invalid name!");
@@ -79,6 +84,8 @@ function signUp() {
 
     users.push(newUser);
 
+    newUser.history.push("Account created with 5000 DH");
+
     alert("Account created successfully!");
 }
 
@@ -105,7 +112,7 @@ function mainMenu() {
         } else if (choice === "2") {
             login();
         } else if (choice === "3") {
-            alert("Change Password is coming soon!");
+            changePassword();
         } else {
             alert("Invalid choice! Please try again.");
         }
@@ -115,6 +122,8 @@ function mainMenu() {
 // && Login
 function login() {
     let email = prompt("Enter your email:");
+
+    if (email === null) return;
 
     let user = users.find(user => user.email === email);
 
@@ -138,11 +147,11 @@ function login() {
             payment = user.remainingLoan;
         }
 
-        if (user.balance < payment) {
-            alert("Insufficient balance to repay your loan!");
-        } else {
+        if (user.balance >= payment) {
             user.balance -= payment;
             user.remainingLoan -= payment;
+
+            user.history.push(`Loan repayment: ${payment} DH`);
 
             alert(
                 `Loan payment: ${payment} DH\n` +
@@ -151,14 +160,70 @@ function login() {
             );
 
             if (user.remainingLoan === 0) {
-                alert("Congratulations! Your loan has been fully repaid.");
+                alert("Your loan has been fully repaid!");
             }
+        } else {
+            alert("Insufficient balance to repay your loan!");
         }
     }
 
-    alert(`Welcome back, ${user.name}!`);
+    // && Investment Profit
+    if (user.remainingInvestment > 0) {
+        let profit = user.investment * 0.20;
 
+        if (profit > user.remainingInvestment) {
+            profit = user.remainingInvestment;
+        }
+
+        user.balance += profit;
+        user.remainingInvestment -= profit;
+
+        user.history.push(`Investment profit: ${profit} DH`);
+
+        alert(`You received ${profit} DH investment profit!`);
+    }
+
+    alert(`Welcome back, ${user.name}!`);
     bankMenu(user);
+}
+
+// && Change Password
+function changePassword() {
+    let email = prompt("Enter your email:");
+
+    if (email === null) return;
+
+    let user = users.find(user => user.email === email);
+
+    if (!user) {
+        alert("Email not found!");
+        return;
+    }
+
+    let newPassword = prompt("Enter your new password:");
+
+    if (
+        !newPassword ||
+        newPassword.trim() !== newPassword ||
+        newPassword.includes(" ") ||
+        newPassword.length < 7 ||
+        !/[@#\-+*/]/.test(newPassword)
+    ) {
+        alert("Invalid password!");
+        return;
+    }
+
+    let confirmPassword = prompt("Confirm your new password:");
+
+    if (newPassword !== confirmPassword) {
+        alert("Passwords do not match!");
+        return;
+    }
+
+    user.password = newPassword;
+    user.history.push("Password changed");
+
+    alert("Password changed successfully!");
 }
 
 // && Bank Menu
@@ -185,6 +250,12 @@ function bankMenu(user) {
             deposit(user);
         } else if (choice === "4") {
             loan(user);
+        } else if (choice === "5") {
+            invest(user);
+        } else if (choice === "6") {
+            showHistory(user);
+        } else {
+            alert("Invalid choice!");
         }
     }
 }
@@ -204,6 +275,7 @@ function withdraw(user) {
     }
 
     user.balance -= amount;
+    user.history.push(`Withdrawal: ${amount} DH`);
 
     alert(`Withdrawal successful! Your new balance is ${user.balance} DH.`);
 }
@@ -222,7 +294,8 @@ function deposit(user) {
         return;
     }
 
-    user.balance = user.balance + amount;
+    user.balance += amount;
+    user.history.push(`Deposit: ${amount} DH`);
 
     alert(`Deposit successful! Your new balance is ${user.balance} DH.`);
 }
@@ -250,14 +323,58 @@ function loan(user) {
 
     user.loan = amount;
     user.remainingLoan = amount;
-
     user.balance += amount;
+
+    user.history.push(`Loan received: ${amount} DH`);
 
     alert(`Loan approved! Your new balance is ${user.balance} DH.`);
 }
 
+// && Invest
+function invest(user) {
+    let amount = Number(prompt("Enter investment amount:"));
+
+    if (isNaN(amount) || amount <= 0) {
+        alert("Please enter a valid amount!");
+        return;
+    }
+
+    if (amount > user.balance) {
+        alert("Insufficient balance!");
+        return;
+    }
+
+    user.balance -= amount;
+    user.investment = amount;
+    user.remainingInvestment = amount * 0.20;
+
+    user.history.push(`Investment: ${amount} DH`);
+
+    alert(
+        `Investment successful!\n` +
+        `Investment amount: ${amount} DH\n` +
+        `Total profit: ${user.remainingInvestment} DH`
+    );
+}
+
+// && History
+function showHistory(user) {
+    if (user.history.length === 0) {
+        alert("No transactions yet!");
+        return;
+    }
+
+    alert(
+        "Transaction History:\n\n" +
+        user.history.map((transaction, index) =>
+            `${index + 1}. ${transaction}`
+        ).join("\n")
+    );
+}
+
 // && Start Program
 mainMenu();
+
 
 
 
