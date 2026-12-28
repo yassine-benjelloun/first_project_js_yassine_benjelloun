@@ -1,4 +1,5 @@
 
+
 class User {
     constructor(name, email, age, password, balance) {
         this.name = name;
@@ -6,6 +7,8 @@ class User {
         this.age = age;
         this.password = password;
         this.balance = balance;
+        this.loan = 0;
+        this.remainingLoan = 0;
     }
 }
 
@@ -127,6 +130,32 @@ function login() {
         return;
     }
 
+    // && Loan Repayment
+    if (user.remainingLoan > 0) {
+        let payment = user.loan * 0.10;
+
+        if (payment > user.remainingLoan) {
+            payment = user.remainingLoan;
+        }
+
+        if (user.balance < payment) {
+            alert("Insufficient balance to repay your loan!");
+        } else {
+            user.balance -= payment;
+            user.remainingLoan -= payment;
+
+            alert(
+                `Loan payment: ${payment} DH\n` +
+                `Remaining loan: ${user.remainingLoan} DH\n` +
+                `Your balance: ${user.balance} DH`
+            );
+
+            if (user.remainingLoan === 0) {
+                alert("Congratulations! Your loan has been fully repaid.");
+            }
+        }
+    }
+
     alert(`Welcome back, ${user.name}!`);
 
     bankMenu(user);
@@ -200,6 +229,11 @@ function deposit(user) {
 
 // && Loan
 function loan(user) {
+    if (user.remainingLoan > 0) {
+        alert("You must repay your current loan first!");
+        return;
+    }
+
     let amount = Number(prompt("Enter loan amount:"));
 
     if (isNaN(amount) || amount <= 0) {
@@ -215,6 +249,7 @@ function loan(user) {
     }
 
     user.loan = amount;
+    user.remainingLoan = amount;
 
     user.balance += amount;
 
@@ -223,6 +258,7 @@ function loan(user) {
 
 // && Start Program
 mainMenu();
+
 
 
 
