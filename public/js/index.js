@@ -186,7 +186,7 @@ function mainMenu() {
             signUp();
         }
         else if (choice === "2") {
-            alert("Login is coming soon!");
+            login();
         }
         else if (choice === "3") {
             alert("Change Password is coming soon!");
@@ -196,6 +196,37 @@ function mainMenu() {
         }
     }
 }
+
+// Login
+function login() {
+
+    let email = prompt("Enter your email:");
+
+    let user = users.find(user => user.email === email);
+
+    if (!user) {
+        alert("Email not found! Please Sign Up first.");
+        return;
+    }
+
+    let password = prompt("Enter your password:");
+
+    if (password !== user.password) {
+        alert("Incorrect password!");
+        return;
+    }
+
+    alert(`Welcome back, ${user.name}!`);
+}
+
+
+
+
+
+
+
+
+
 mainMenu();
 
 
