@@ -165,4 +165,38 @@ function signUp() {
 }
 
 
+function mainMenu() {
+    let choice;
+
+    while (true) {
+        choice = prompt(
+            "Welcome to Digital Bank!\n" +
+            "1. Sign Up\n" +
+            "2. Login\n" +
+            "3. Change Password\n" +
+            "Type exit to quit."
+        );
+
+        if (choice === null || choice.toLowerCase() === "exit") {
+            alert("Goodbye!");
+            return;
+        }
+
+        if (choice === "1") {
+            signUp();
+        }
+        else if (choice === "2") {
+            alert("Login is coming soon!");
+        }
+        else if (choice === "3") {
+            alert("Change Password is coming soon!");
+        }
+        else {
+            alert("Invalid choice! Please try again.");
+        }
+    }
+}
+mainMenu();
+
+
 
